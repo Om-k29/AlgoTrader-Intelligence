@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoTrader Terminal</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+        </div>
+        <span class="logo-text">AlgoTrader</span>
+        <span class="logo-badge">TERMINAL</span>
+      </div>
+      
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </span>
+          Terminal
+        </a>
+        <a href="#" class="nav-item" data-page="algos">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </span>
+          Algorithms
+        </a>
+        <a href="#" class="nav-item" data-page="create">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </span>
+          Create Algo
+        </a>
+        <a href="#" class="nav-item" data-page="trades">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </span>
+          History
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="account-info">
+          <div class="account-label">Account Balance</div>
+          <div class="account-balance" id="accountBalance">$10,000.00</div>
+          <div class="account-pnl">
+            <span id="accountPnL">+$0.00</span>
+            <span class="account-pnl-pct" id="accountPnLPct">0.00%</span>
+          </div>
+        </div>
+        <div class="server-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">MT5 Status</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- TERMINAL HEADER -->
+      <header class="terminal-header">
+        <div class="terminal-title">
+          <h1 id="pageTitle">TRADING TERMINAL</h1>
+          <div class="terminal-time" id="terminalTime"></div>
+        </div>
+        <div class="terminal-controls">
+          <select id="algoSelector" class="terminal-select">
+            <option value="">ALL ALGORITHMS</option>
+          </select>
+          <button class="terminal-btn" onclick="refreshData()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            REFRESH
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <div class="content">
+        
+        <!-- TERMINAL DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          
+          <!-- TOP ROW: MAIN STATS -->
+          <div class="terminal-stats">
+            <div class="terminal-stat primary">
+              <div class="terminal-stat-label">NET P&L</div>
+              <div class="terminal-stat-value" id="statProfit">$0.00</div>
+              <div class="terminal-stat-change">
+                <span id="statProfitChange">+0.00%</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+              </div>
+            </div>
+            
+            <div class="terminal-stat">
+              <div class="terminal-stat-label">WIN RATE</div>
+              <div class="terminal-stat-value" id="statWinRate">0%</div>
+              <div class="terminal-stat-sub"><span id="statWins">0</span>W / <span id="statLosses">0</span>L</div>
+            </div>
+            
+            <div class="terminal-stat">
+              <div class="terminal-stat-label">TOTAL TRADES</div>
+              <div class="terminal-stat-value" id="statTotal">0</div>
+              <div class="terminal-stat-sub"><span id="statBuys">0</span>B / <span id="statSells">0</span>S</div>
+            </div>
+            
+            <div class="terminal-stat">
+              <div class="terminal-stat-label">PROFIT FACTOR</div>
+              <div class="terminal-stat-value" id="statPF">0.00</div>
+              <div class="terminal-stat-sub">Risk/Reward Ratio</div>
+            </div>
+            
+            <div class="terminal-stat">
+              <div class="terminal-stat-label">AVG PROFIT</div>
+              <div class="terminal-stat-value" id="statAvgProfit">$0.00</div>
+              <div class="terminal-stat-sub">Per Trade</div>
+            </div>
+            
+            <div class="terminal-stat">
+              <div class="terminal-stat-label">MAX DRAWDOWN</div>
+              <div class="terminal-stat-value text-danger" id="statMaxDD">0.00%</div>
+              <div class="terminal-stat-sub">Peak to Trough</div>
+            </div>
+          </div>
+
+          <!-- MIDDLE ROW: CHARTS -->
+          <div class="terminal-charts">
+            <div class="terminal-panel large">
+              <div class="terminal-panel-header">
+                <h3>EQUITY CURVE</h3>
+                <div class="terminal-panel-controls">
+                  <button class="panel-btn active">1D</button>
+                  <button class="panel-btn">1W</button>
+                  <button class="panel-btn">1M</button>
+                  <button class="panel-btn">ALL</button>
+                </div>
+              </div>
+              <div class="terminal-panel-body">
+                <canvas id="equityChart" width="800" height="300"></canvas>
+              </div>
+            </div>
+
+            <div class="terminal-panel-group">
+              <div class="terminal-panel">
+                <div class="terminal-panel-header">
+                  <h3>PERFORMANCE</h3>
+                </div>
+                <div class="terminal-panel-body center">
+                  <canvas id="winLossChart" width="250" height="250"></canvas>
+                </div>
+              </div>
+
+              <div class="terminal-panel">
+                <div class="terminal-panel-header">
+                  <h3>DISTRIBUTION</h3>
+                </div>
+                <div class="terminal-panel-body center">
+                  <canvas id="profitChart" width="250" height="250"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: TRADES & ORDERS -->
+          <div class="terminal-tables">
+            <div class="terminal-panel full">
+              <div class="terminal-panel-header">
+                <h3>RECENT EXECUTIONS</h3>
+                <span class="terminal-badge" id="tradeCount">0 TRADES</span>
+              </div>
+              <div class="terminal-panel-body no-padding">
+                <div class="terminal-table-wrap">
+                  <table class="terminal-table">
+                    <thead>
+                      <tr>
+                        <th>TIME</th>
+                        <th>SYMBOL</th>
+                        <th>SIDE</th>
+                        <th>SIZE</th>
+                        <th>PRICE</th>
+                        <th>STOP LOSS</th>
+                        <th>TAKE PROFIT</th>
+                        <th>P&L</th>
+                        <th>STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentTrades">
+                      <tr><td colspan="9" class="empty">SELECT ALGORITHM TO VIEW TRADES</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALGOS PAGE -->
+        <section id="page-algos" class="page">
+          <div class="terminal-panel full">
+            <div class="terminal-panel-header">
+              <h3>ALGORITHM MANAGEMENT</h3>
+              <button class="terminal-btn primary" onclick="showPage('create')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                NEW ALGORITHM
+              </button>
+            </div>
+            <div class="terminal-panel-body">
+              <div id="algosList" class="algos-grid">
+                <div class="empty">Loading algorithms...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CREATE PAGE -->
+        <section id="page-create" class="page">
+          <div class="create-container">
+            <div class="create-header">
+              <h2>ALGORITHM CONFIGURATION</h2>
+              <p>Configure your trading strategy parameters</p>
+            </div>
+            
+            <form id="algoForm" class="create-form">
+              
+              <div class="form-sections">
+                <!-- LEFT COLUMN -->
+                <div class="form-column">
+                  
+                  <!-- Identity -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Identity</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>User ID</label>
+                        <input type="text" id="fUser" value="user1" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Algorithm Name</label>
+                        <input type="text" id="fAlgo" value="algo1" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Magic Number</label>
+                        <input type="number" id="fMagic" value="0">
+                        <small>0 = Auto-generate</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Basic Trading -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Position Sizing</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>Lot Size</label>
+                        <input type="number" id="fLot" value="0.1" step="0.01" min="0.01" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Direction</label>
+                        <select id="fDirection">
+                          <option value="0">Both (Buy & Sell)</option>
+                          <option value="1">Buy Only</option>
+                          <option value="2">Sell Only</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- RSI Strategy -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>RSI Strategy</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>RSI Period</label>
+                        <input type="number" id="fRsiPeriod" value="14" min="1" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Buy Level</label>
+                        <input type="number" id="fRsiBuy" value="30" min="0" max="100" required>
+                        <small>Entry when RSI &lt; this</small>
+                      </div>
+                      <div class="form-group">
+                        <label>Sell Level</label>
+                        <input type="number" id="fRsiSell" value="70" min="0" max="100" required>
+                        <small>Entry when RSI &gt; this</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Trend Filter -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Trend Filter</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>Enable Trend Filter</label>
+                        <select id="fUseTrend">
+                          <option value="true">Yes</option>
+                          <option value="false">No</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Fast EMA</label>
+                        <input type="number" id="fEmaFast" value="50" min="1" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Slow EMA</label>
+                        <input type="number" id="fEmaSlow" value="200" min="1" required>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Exit Controls -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Exit Controls</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>Stop Loss</label>
+                        <select id="fUseSL">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>SL Points</label>
+                        <input type="number" id="fSL" value="300" min="0">
+                      </div>
+                      <div class="form-group">
+                        <label>Take Profit</label>
+                        <select id="fUseTP">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>TP Points</label>
+                        <input type="number" id="fTP" value="600" min="0">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="form-column">
+                  
+                  <!-- Session Filters -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Trading Sessions</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>Asia Session</label>
+                        <select id="fAsia">
+                          <option value="true">Active</option>
+                          <option value="false">Inactive</option>
+                        </select>
+                        <small>00:00 - 08:00 UTC</small>
+                      </div>
+                      <div class="form-group">
+                        <label>London Session</label>
+                        <select id="fLondon">
+                          <option value="true">Active</option>
+                          <option value="false">Inactive</option>
+                        </select>
+                        <small>08:00 - 16:00 UTC</small>
+                      </div>
+                      <div class="form-group">
+                        <label>New York Session</label>
+                        <select id="fNY">
+                          <option value="true">Active</option>
+                          <option value="false">Inactive</option>
+                        </select>
+                        <small>16:00 - 24:00 UTC</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Risk Controls -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Risk Management</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>Max Trades/Day</label>
+                        <input type="number" id="fMaxTrades" value="3" min="1" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Cooldown (min)</label>
+                        <input type="number" id="fCooldown" value="30" min="0" required>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ADVANCED RULES -->
+                  <div class="form-section advanced">
+                    <div class="section-header">
+                      <h3>Advanced Rules</h3>
+                      <span class="section-badge">PROFESSIONAL</span>
+                    </div>
+                    
+                    <div class="form-grid">
+                      <!-- Volatility Filter -->
+                      <div class="form-group">
+                        <label>Volatility Filter (ATR)</label>
+                        <select id="fUseATR">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>ATR Period</label>
+                        <input type="number" id="fATRPeriod" value="14" min="1">
+                      </div>
+                      <div class="form-group">
+                        <label>Min ATR Value</label>
+                        <input type="number" id="fMinATR" value="0.0010" step="0.0001" min="0">
+                        <small>Skip trades if ATR &lt; this</small>
+                      </div>
+
+                      <!-- News Filter -->
+                      <div class="form-group">
+                        <label>News Filter</label>
+                        <select id="fNewsFilter">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Pause Before (min)</label>
+                        <input type="number" id="fNewsBefore" value="30" min="0">
+                      </div>
+                      <div class="form-group">
+                        <label>Pause After (min)</label>
+                        <input type="number" id="fNewsAfter" value="30" min="0">
+                      </div>
+
+                      <!-- Drawdown Protection -->
+                      <div class="form-group">
+                        <label>Drawdown Protection</label>
+                        <select id="fDrawdownProtect">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Max Drawdown %</label>
+                        <input type="number" id="fMaxDrawdown" value="10" min="1" max="100" step="0.1">
+                        <small>Pause if loss exceeds this %</small>
+                      </div>
+
+                      <!-- Candle Filter -->
+                      <div class="form-group">
+                        <label>Min Candle Size</label>
+                        <select id="fCandleFilter">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Min Points</label>
+                        <input type="number" id="fMinCandleSize" value="50" min="1">
+                        <small>Skip small candles</small>
+                      </div>
+
+                      <!-- Frequency Limiter -->
+                      <div class="form-group">
+                        <label>Trade Frequency Limit</label>
+                        <select id="fFrequencyLimit">
+                          <option value="false">Disabled</option>
+                          <option value="true">Enabled</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Max Trades/Hour</label>
+                        <input type="number" id="fMaxTradesHour" value="2" min="1">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mode -->
+                  <div class="form-section">
+                    <div class="section-header">
+                      <h3>Mode</h3>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label>Trading Mode</label>
+                        <select id="fDemo">
+                          <option value="false">LIVE (Real Money)</option>
+                          <option value="true">DEMO (Simulation)</option>
+                        </select>
+                        <small>Demo generates simulated trades</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="terminal-btn primary large">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                  </svg>
+                  SAVE ALGORITHM
+                </button>
+                <button type="button" class="terminal-btn" onclick="resetForm()">RESET</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TRADES PAGE -->
+        <section id="page-trades" class="page">
+          <div class="terminal-panel full">
+            <div class="terminal-panel-header">
+              <h3>COMPLETE TRADE HISTORY</h3>
+              <input type="text" id="tradeSearch" class="terminal-search" placeholder="Search trades...">
+            </div>
+            <div class="terminal-panel-body no-padding">
+              <div class="terminal-table-wrap">
+                <table class="terminal-table">
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>SYMBOL</th>
+                      <th>SIDE</th>
+                      <th>SIZE</th>
+                      <th>PRICE</th>
+                      <th>SL</th>
+                      <th>TP</th>
+                      <th>P&L</th>
+                      <th>ALGO</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allTrades">
+                    <tr><td colspan="9" class="empty">SELECT ALGORITHM TO VIEW TRADES</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

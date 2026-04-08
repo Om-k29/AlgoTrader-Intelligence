@@ -1,0 +1,13 @@
+{
+  "name": "algo-trading-dashboard",
+  "version": "2.0.0",
+  "description": "Full-featured Algo Trading Dashboard for MT5",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "csv-parser": "^3.0.0"
+  }
+}

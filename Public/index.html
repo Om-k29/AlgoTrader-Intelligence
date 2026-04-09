@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlgoTrader Terminal</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intell.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app">
-    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="logo">
         <div class="logo-icon">
@@ -33,6 +33,7 @@
           </span>
           Terminal
         </a>
+        
         <a href="#" class="nav-item" data-page="algos">
           <span class="nav-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -62,6 +63,15 @@
           </span>
           History
         </a>
+
+        <hr class="nav-divider">
+        <a href="#" class="nav-item nav-special" data-page="intelligence">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </span>
+          INVESTOR INTELL...
+          <span class="nav-arrow">&gt;</span>
+        </a>
       </nav>
       
       <div class="sidebar-footer">
@@ -80,15 +90,14 @@
       </div>
     </aside>
 
-    <!-- MAIN -->
     <main class="main">
-      <!-- TERMINAL HEADER -->
       <header class="terminal-header">
         <div class="terminal-title">
           <h1 id="pageTitle">TRADING TERMINAL</h1>
           <div class="terminal-time" id="terminalTime"></div>
         </div>
-        <div class="terminal-controls">
+        
+        <div class="terminal-controls" id="headerControls">
           <select id="algoSelector" class="terminal-select">
             <option value="">ALL ALGORITHMS</option>
           </select>
@@ -100,15 +109,20 @@
             REFRESH
           </button>
         </div>
+
+        <div class="intell-search-wrap" id="intellSearchWrap" style="display: none;">
+            <div class="intell-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="symbolInput" placeholder="Search markets (e.g. AAPL, BTC-USD)..." autocomplete="off">
+            </div>
+            <div id="searchResults" class="search-dropdown"></div>
+        </div>
       </header>
 
-      <!-- CONTENT -->
       <div class="content">
         
-        <!-- TERMINAL DASHBOARD -->
         <section id="page-dashboard" class="page active">
           
-          <!-- TOP ROW: MAIN STATS -->
           <div class="terminal-stats">
             <div class="terminal-stat primary">
               <div class="terminal-stat-label">NET P&L</div>
@@ -152,7 +166,6 @@
             </div>
           </div>
 
-          <!-- MIDDLE ROW: CHARTS -->
           <div class="terminal-charts">
             <div class="terminal-panel large">
               <div class="terminal-panel-header">
@@ -190,7 +203,6 @@
             </div>
           </div>
 
-          <!-- BOTTOM ROW: TRADES & ORDERS -->
           <div class="terminal-tables">
             <div class="terminal-panel full">
               <div class="terminal-panel-header">
@@ -223,7 +235,6 @@
           </div>
         </section>
 
-        <!-- ALGOS PAGE -->
         <section id="page-algos" class="page">
           <div class="terminal-panel full">
             <div class="terminal-panel-header">
@@ -244,7 +255,6 @@
           </div>
         </section>
 
-        <!-- CREATE PAGE -->
         <section id="page-create" class="page">
           <div class="create-container">
             <div class="create-header">
@@ -253,12 +263,9 @@
             </div>
             
             <form id="algoForm" class="create-form">
-              
               <div class="form-sections">
-                <!-- LEFT COLUMN -->
                 <div class="form-column">
                   
-                  <!-- Identity -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Identity</h3>
@@ -280,7 +287,6 @@
                     </div>
                   </div>
 
-                  <!-- Basic Trading -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Position Sizing</h3>
@@ -301,7 +307,6 @@
                     </div>
                   </div>
 
-                  <!-- RSI Strategy -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>RSI Strategy</h3>
@@ -324,7 +329,6 @@
                     </div>
                   </div>
 
-                  <!-- Trend Filter -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Trend Filter</h3>
@@ -348,7 +352,6 @@
                     </div>
                   </div>
 
-                  <!-- Exit Controls -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Exit Controls</h3>
@@ -380,10 +383,8 @@
                   </div>
                 </div>
 
-                <!-- RIGHT COLUMN -->
                 <div class="form-column">
                   
-                  <!-- Session Filters -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Trading Sessions</h3>
@@ -416,7 +417,6 @@
                     </div>
                   </div>
 
-                  <!-- Risk Controls -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Risk Management</h3>
@@ -433,7 +433,6 @@
                     </div>
                   </div>
 
-                  <!-- ADVANCED RULES -->
                   <div class="form-section advanced">
                     <div class="section-header">
                       <h3>Advanced Rules</h3>
@@ -441,7 +440,6 @@
                     </div>
                     
                     <div class="form-grid">
-                      <!-- Volatility Filter -->
                       <div class="form-group">
                         <label>Volatility Filter (ATR)</label>
                         <select id="fUseATR">
@@ -459,7 +457,6 @@
                         <small>Skip trades if ATR &lt; this</small>
                       </div>
 
-                      <!-- News Filter -->
                       <div class="form-group">
                         <label>News Filter</label>
                         <select id="fNewsFilter">
@@ -476,7 +473,6 @@
                         <input type="number" id="fNewsAfter" value="30" min="0">
                       </div>
 
-                      <!-- Drawdown Protection -->
                       <div class="form-group">
                         <label>Drawdown Protection</label>
                         <select id="fDrawdownProtect">
@@ -490,7 +486,6 @@
                         <small>Pause if loss exceeds this %</small>
                       </div>
 
-                      <!-- Candle Filter -->
                       <div class="form-group">
                         <label>Min Candle Size</label>
                         <select id="fCandleFilter">
@@ -504,7 +499,6 @@
                         <small>Skip small candles</small>
                       </div>
 
-                      <!-- Frequency Limiter -->
                       <div class="form-group">
                         <label>Trade Frequency Limit</label>
                         <select id="fFrequencyLimit">
@@ -519,7 +513,6 @@
                     </div>
                   </div>
 
-                  <!-- Mode -->
                   <div class="form-section">
                     <div class="section-header">
                       <h3>Mode</h3>
@@ -553,7 +546,6 @@
           </div>
         </section>
 
-        <!-- TRADES PAGE -->
         <section id="page-trades" class="page">
           <div class="terminal-panel full">
             <div class="terminal-panel-header">
@@ -585,13 +577,149 @@
           </div>
         </section>
 
+        <section id="page-intelligence" class="page">
+          <div class="intell-grid">
+            
+            <!-- LIVE MARKETS PANEL WITH SEARCH -->
+            <div class="intell-panel intell-grid-full">
+              <div class="intell-panel-header">
+                <h3>Live Market Prices</h3>
+              </div>
+              <div class="intell-panel-header-search">
+                <div class="intell-search-container">
+                  <div class="intell-search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input 
+                      type="text" 
+                      id="marketSearchInput" 
+                      placeholder="Add ticker (AAPL, BTC-USD, EURUSD=X, ^NSEI, GC=F)..." 
+                      autocomplete="off"
+                    >
+                  </div>
+                  <div id="marketSearchResults" class="market-search-dropdown"></div>
+                </div>
+                <button class="terminal-btn btn-sm" onclick="intellModule.fetchMarket()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="intell-panel-body">
+                <div id="marketDataContainer" class="market-cards"></div>
+              </div>
+            </div>
+
+            <!-- NEWS PANEL -->
+            <div class="intell-panel">
+              <div class="intell-panel-header">
+                <h3>Financial Headlines</h3>
+                <select id="assetSelector" class="asset-selector">
+                </select>
+              </div>
+              <div class="intell-panel-header-refresh">
+                <button class="terminal-btn btn-sm" onclick="intellModule.fetchNews()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="intell-panel-body">
+                <div id="newsContainer" class="news-list"></div>
+              </div>
+            </div>
+
+            <!-- SENTIMENT & CHATTER PANEL -->
+            <div class="intell-panel">
+              <div class="intell-panel-body sentiment-panel-wrapper">
+                
+                <!-- SENTIMENT WIDGET -->
+                <div class="sentiment-widget-mini">
+                  <div class="sentiment-numbers">
+                    <div class="sentiment-number pos">
+                      <div class="sent-num-value" id="sentPosNum">0</div>
+                      <div class="sent-num-label">Positive</div>
+                    </div>
+                    <div class="sentiment-number neu">
+                      <div class="sent-num-value" id="sentNeuNum">0</div>
+                      <div class="sent-num-label">Neutral</div>
+                    </div>
+                    <div class="sentiment-number neg">
+                      <div class="sent-num-value" id="sentNegNum">0</div>
+                      <div class="sent-num-label">Negative</div>
+                    </div>
+                  </div>
+
+                  <div class="sentiment-vis-container">
+                    <canvas id="sentimentBarCanvas" width="180" height="20"></canvas>
+                    <div class="sent-vis-labels">
+                      <span class="vis-label-item pos-label">Positive</span>
+                      <span class="vis-label-item neu-label">Neutral</span>
+                      <span class="vis-label-item neg-label">Negative</span>
+                    </div>
+                  </div>
+
+                  <div class="sent-chart-container">
+                    <div class="sent-chart-wrapper">
+                      <canvas id="sentimentCanvas" width="140" height="140"></canvas>
+                      <div class="sent-chart-center">
+                        <span id="sentPctText">0%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sent-legend-container">
+                    <div class="sent-title">
+                      Overall: 
+                      <span id="sentOverallText">Neutral</span>
+                    </div>
+                    <div class="sent-bars">
+                      <div class="s-bar">
+                        <span class="dot pos"></span> 
+                        <span id="legPos">0</span> Pos
+                      </div>
+                      <div class="s-bar">
+                        <span class="dot neu"></span> 
+                        <span id="legNeu">0</span> Neu
+                      </div>
+                      <div class="s-bar">
+                        <span class="dot neg"></span> 
+                        <span id="legNeg">0</span> Neg
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SOCIAL ITEMS -->
+                <div class="social-section">
+                  <div class="intell-panel-header-social">
+                    <h3>Market Chatter</h3>
+                    <button class="terminal-btn btn-sm" onclick="intellModule.fetchSocial()">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div id="socialContainer" class="social-list"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
       </div>
     </main>
   </div>
 
-  <!-- Toast -->
   <div id="toastContainer" class="toast-container"></div>
 
   <script src="app.js"></script>
+  <script src="intell.js"></script>
 </body>
 </html>

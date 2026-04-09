@@ -105,6 +105,9 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
+// INTEL MODULE INJECTION
+require('./intelligence')(app);
+
 // Start
 const PORT = 3000;
 app.listen(PORT, () => {
@@ -115,4 +118,4 @@ app.listen(PORT, () => {
   console.log("  MT5: " + (checkPath().exists ? "Connected" : "Not Found"));
   console.log("========================================");
   console.log("");
-}); 
+});

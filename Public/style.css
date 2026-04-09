@@ -960,4 +960,46 @@ body {
   .terminal-panel-group {
     grid-template-columns: 1fr;
   }
+
+  /* ========================================
+   INTELLIGENCE PAGE SPECIFIC OVERRIDES
+   ======================================== */
+
+#page-intelligence {
+  padding: 24px 32px !important;
 }
+
+#page-intelligence .content {
+  padding: 0 !important;
+}
+
+/* Ensure proper sizing for intelligence grid in main layout */
+#page-intelligence .intell-grid {
+  width: 100%;
+}
+
+/* Adjust terminal controls for intelligence page */
+#page-intelligence .intell-search-wrap {
+  flex: 1 !important;
+  position: relative !important;
+}
+
+/* Hide original search wrap styling conflicts */
+#headerControls.intell-search-wrap {
+  display: none !important;
+}
+
+/* Intelligence page responsive behavior */
+@media (max-width: 1024px) {
+  #page-intelligence {
+    padding: 16px 24px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #page-intelligence {
+    padding: 12px 16px !important;
+  }
+}
+}
+

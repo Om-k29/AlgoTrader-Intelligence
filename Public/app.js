@@ -44,15 +44,27 @@ function showPage(name) {
   document.querySelectorAll(".nav-item").forEach(el => el.classList.toggle("active", el.dataset.page === name));
   document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + name));
   
+  const headerControls = document.getElementById("headerControls");
+  const intellSearchWrap = document.getElementById("intellSearchWrap");
+  
   const titles = {
-    dashboard: { t: "Dashboard", s: "Real-time analytics" },
-    algos: { t: "Algorithms", s: "Manage strategies" },
-    create: { t: "Create Algo", s: "Configure new strategy" },
-    trades: { t: "Trade History", s: "All transactions" }
+    dashboard: { t: "TRADING TERMINAL", s: "Real-time analytics" },
+    algos: { t: "ALGORITHM MANAGEMENT", s: "Manage strategies" },
+    create: { t: "ALGORITHM CONFIGURATION", s: "Configure new strategy" },
+    trades: { t: "TRADE HISTORY", s: "All transactions" },
+    intelligence: { t: "INVESTOR INTELLIGENCE", s: "Market insights & sentiment" }
   };
   
-  document.getElementById("pageTitle").textContent = titles[name]?.t || "Dashboard";
-  document.getElementById("pageSub").textContent = titles[name]?.s || "";
+  document.getElementById("pageTitle").textContent = titles[name]?.t || "TRADING TERMINAL";
+  
+  // Show/hide appropriate header controls
+  if (name === "intelligence") {
+    headerControls.style.display = "none";
+    intellSearchWrap.style.display = "flex";
+  } else {
+    headerControls.style.display = "flex";
+    intellSearchWrap.style.display = "none";
+  }
   
   if (name === "algos") loadAlgos();
 }

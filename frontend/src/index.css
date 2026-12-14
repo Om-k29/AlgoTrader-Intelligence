@@ -1,0 +1,81 @@
+:root {
+  /* Neutral warm-dark surfaces + ONE accent (green), like the reference. Red only for errors / negatives. */
+  --bg: #0c0b0a;
+  --panel: #151413;
+  --panel-raised: #1c1a19;
+  --border: #2a2726;
+  --border-soft: #211f1e;
+  --text: #ebe8e4;
+  --text-dim: #8c8782;
+  --accent: #22e06b;
+  --accent-dim: #17482c;
+  --accent-soft: rgba(34, 224, 107, 0.08);
+  --red: #ff453a;
+  --info: #38bdf8;
+  --info-dim: #1b4a63;
+  --info-soft: rgba(56, 189, 248, 0.05);
+
+  /* Legacy names kept on purpose so every older view recolors without edits: amber -> green accent. */
+  --amber: var(--accent);
+  --amber-dim: var(--accent-dim);
+  --green: var(--accent);
+  --violet: #b8b3ad;
+  --violet-dim: #3a3633;
+  --teal: #b8b3ad;
+  --teal-dim: #3a3633;
+
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent-dim); color: var(--text); }
+
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button { font-family: inherit; transition: filter 0.15s, background 0.15s, border-color 0.15s; }
+button:not(:disabled):hover { filter: brightness(1.12); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+input::placeholder, textarea::placeholder { color: #5f5b57; }
+input:focus, textarea:focus { border-color: var(--accent-dim) !important; }
+
+select { color-scheme: dark; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a2726; border-radius: 6px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---- motion helpers (from-only keyframes: with reduced-motion the final state is still shown) ---- */
+@keyframes pulseRing { from { box-shadow: 0 0 0 0 currentColor; } to { box-shadow: 0 0 0 12px transparent; } }
+@keyframes flowDash { to { background-position: 24px 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } }
+@keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } }
+@keyframes drawStroke { from { stroke-dashoffset: 60; } }
+.agent-pulse { animation: pulseRing 1.4s ease-out infinite; }
+.fade-up { animation: fadeUp 0.35s ease both; }
+.pop-in { animation: popIn 0.45s ease both; }
+.draw-stroke { stroke-dasharray: 60; stroke-dashoffset: 0; animation: drawStroke 0.6s ease 0.15s both; }
+.flow-line {
+  background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px);
+  background-size: 24px 2px; animation: flowDash 0.6s linear infinite;
+}

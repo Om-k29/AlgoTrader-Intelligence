@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+.python-version
+
+# Node
+node_modules/
+dist/
+build/
+.npm/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Sensitive trading data
+*.csv
+*.xlsx
+
+
+# Local backups
+python_engine_backup/
+python_engine_backup2/
+python_engine_backup3/
+python_engine_backup4/
+
+# Local vector database
+python_engine/chroma_store/
+
+# Local deployed trading configurations
+python_engine/deployed_strategies/
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3

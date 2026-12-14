@@ -1,0 +1,11 @@
+Order Block (OB) rules used by this system
+
+An Order Block is the last opposite-colour candle before a strong impulse candle. A bullish order block is the last bearish candle before a strong bullish impulse. A bearish order block is the last bullish candle before a strong bearish impulse. The order block zone is that candle's range, from its low to its high.
+
+An impulse candle has a range of at least 1.5 times the 14-period ATR and closes in the direction of the move.
+
+Mitigation: once price trades back into an order block zone after the impulse, the zone is tapped and used up. A tapped order block is no longer valid. Only the most recent untapped order block in each direction matters. Older zones, and zones formed more than about 50 bars ago, are stale and are ignored.
+
+Entry: a bullish order block is traded long when price retraces into the zone and rejects it. The candle's low enters the zone, the candle closes above the zone low and is bullish. A bearish order block is traded short the same way in reverse: the candle's high enters the zone and the candle closes bearish below the zone high. The impulse candle itself is never the entry candle.
+
+Related terms: order block, order blocks, OB, bullish order block, bearish order block, mitigation, tapped, untapped, institutional order flow, supply and demand zone.

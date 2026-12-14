@@ -1,0 +1,35 @@
+RISK SIZING CONVENTIONS
+
+Conservative position sizing means risking a small, protective portion of
+account capital per trade — typically under 1% of account balance risked
+per trade. This corresponds to smaller lot sizes and tighter stop-loss
+distances relative to account size.
+
+Moderate position sizing risks a middle amount, typically around 1-2% of
+account balance per trade. This is the standard default for most swing
+trading strategies with a 2-10 day holding horizon.
+
+Aggressive position sizing risks a larger portion, typically 2-5% of
+account balance per trade, and is only appropriate for high-conviction
+setups with strong confirmation across multiple signals.
+
+STOP LOSS CONVENTIONS
+
+A "tight" stop loss refers to a stop placed close to the entry price,
+minimizing the price movement allowed against the position before it is
+closed. For swing trades on major FX pairs, a tight stop is typically in
+the range of 100-200 points depending on the pair's average volatility
+(ATR). Tight stops are used when there is high confidence in the entry
+level and the setup invalidates quickly if wrong.
+
+A "wide" or "loose" stop loss allows more room for price to move against
+the position before triggering, typically 300-500+ points for swing
+trades, used when volatility is high or the setup requires more room to
+develop.
+
+RISK-REWARD STANDARDS
+
+A minimum risk-reward ratio of 1:2 is the baseline standard for swing
+trades — meaning the take-profit target should be at least twice the
+distance of the stop-loss from entry. Preferred setups target 1:3 to 1:6
+risk-reward where structure allows.

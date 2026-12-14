@@ -1,0 +1,54 @@
+ICT / SMART MONEY CONCEPTS TERMINOLOGY
+
+Fair Value Gap (FVG) — bullish case: a three-candle bullish price
+imbalance, evaluated on the most recent three candles (candle A = 2 bars
+ago, candle B = 1 bar ago, candle C = current bar). A bullish FVG forms
+when candle A's high is lower than candle C's low (A.high < C.low), leaving
+an unfilled gap. Price is considered likely to retrace into this gap before
+continuing upward — a bullish signal triggers when a fresh bullish FVG
+forms. Candle B is the candle that caused the imbalance and is not directly
+compared in the gap condition itself.
+
+Fair Value Gap (FVG) — bearish case: the mirror of the bullish FVG above,
+evaluated on the same three most recent candles (candle A = 2 bars ago,
+candle C = current bar). A bearish FVG forms when candle A's low is higher
+than candle C's high (A.low > C.high), leaving an unfilled gap. Price is
+considered likely to retrace into this gap before continuing downward — a
+bearish signal triggers when a fresh bearish FVG forms. A correct FVG
+implementation must check BOTH the bullish and bearish cases above, not
+only one direction, unless a user explicitly asks for one side only.
+
+Fair Value Gap (FVG) — registry status: FVG is NOT one of the three fixed
+pre-built strategies in signal_engine.py's STRATEGY_REGISTRY (rsi_ema,
+macd_crossover, breakout). The Interpreter Agent should still flag FVG
+requests for clarification when mapping to that fixed registry. However,
+the dynamic code-generation agent (dynamic_strategy.py) can generate FVG
+logic directly from the bullish and bearish definitions above — treat them
+as the authoritative source rather than general knowledge of the term.
+
+Order Block: the last opposing candle before a strong directional move
+(the last down-candle before a strong rally, or last up-candle before a
+strong decline), interpreted as an area of institutional order
+accumulation. Not currently a supported strategy in this system's
+registry.
+
+Higher timeframe (HTF) structure: the trend direction and key swing
+points visible on larger timeframes (Daily, Weekly, Monthly), used to
+bias lower-timeframe (H4, H1) entries in the direction of the dominant
+trend.
+
+PO3 (Power of Three): a market cycle framework describing price action
+in three phases — accumulation (consolidation), manipulation (a false
+move that traps traders, also called a stop hunt), and distribution (the
+real directional move).
+
+CURRENTLY SUPPORTED STRATEGY VOCABULARY
+
+This system currently supports three strategy families, and only these
+should be used to answer strategy interpretation questions:
+1. rsi_ema — RSI oversold/overbought conditions, optionally filtered by
+   an EMA(50)/EMA(200) trend direction.
+2. macd_crossover — MACD line crossing above or below its signal line.
+3. breakout — price breaking above/below the highest high or lowest low
+   of a specified lookback window, optionally requiring volume
+   confirmation above a multiplier of the average volume in that window.
